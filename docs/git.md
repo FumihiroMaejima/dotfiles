@@ -54,6 +54,14 @@ git revert --no-edit commitId
 
 ---
 
+# ブランチの削除
+
+```shell
+git branch --delete branchName
+```
+
+---
+
 # リモートリポジトリの最新の履歴の取得
 
 ```shell
@@ -90,6 +98,9 @@ git branch
 
 ```shell
 git checkout -b feature/branch-name-b feature/branch-name-a
+
+### commitIDを指定してチェックアウト
+git checkout -b feature/branch-name-b commitId
 ```
 
 ---
@@ -98,6 +109,40 @@ git checkout -b feature/branch-name-b feature/branch-name-a
 
 ```shell
 git checkout -b feature/branch-name refs/tags/tagName
+```
+
+---
+
+# タグの発行
+
+```shell
+
+git tag v1.0.0
+
+# 注釈付きタグ
+git tag -a v1.0.0 -m "Release v1.0.0"
+# 既存コミットにタグ付け
+git tag v1.0.0 <commit-hash>
+# 作成ずみのタグをリモートへ送る
+git push origin v1.0.0
+# 未送信のタグをまとめて送る
+git push origin --tags
+```
+
+---
+
+# タグの削除
+
+```shell
+# リモートのタグの削除(タグ名を指定)
+git push origin --delete v1.0.0
+## 別の手段
+git push origin :refs/tags/v1.0.0
+
+# ローカルの参照の削除
+git tag -d v1.0.0
+
+
 ```
 
 ---
@@ -238,6 +283,9 @@ git config --global user.name
 
 ### GitHubの秘匿アドレスに書き換え(`user.name`にすると良い)
 git config --global user.email "xxx@users.noreply.github.com"
+#### GithubのEmail Setting=>`Keep my email addresses private`に表示される番号を頭につけて設定するとgithubのactivityに反映される。
+git config --global user.email 00000000+xxx@users.noreply.github.com
+
 ```
 
 ---
@@ -314,6 +362,47 @@ git flow release finish 'v1.0.0'
 git flow release publish v1.0.0
 # hotfix
 git flow hotfix start branch-name
+
+```
+
+---
+
+# github-cli
+
+
+```shell
+# brew install
+brew install gh
+
+gh --version
+
+# Githubにログイン
+gh auth login
+
+gh auth login
+? Where do you use GitHub? GitHub.com
+? What is your preferred protocol for Git operations on this host? SSH
+? Upload your SSH public key to your GitHub account? $HOME/.ssh/id_rsa_test.pub
+? Title for your SSH key: test-key-name
+? How would you like to authenticate GitHub CLI? Login with a web browser
+
+! First copy your one-time code: xxxx-xxxx
+Press Enter to open https://github.com/login/device in your browser... 
+# (この時点で手動で既にログインしているブラウザで開いて良し)
+
+✓ Authentication complete.
+- gh config set -h github.com git_protocol ssh
+✓ Configured git protocol
+✓ SSH key already existed on your GitHub account: $HOME/.ssh/id_rsa_test.pub
+✓ Logged in as UserName
+
+# ログイン状態の確認
+gh auth status
+
+
+# skills(GitHubのリポジトリに公開されているAIエージェント向けスキルをgh経由でインストール・アップデート・公開)
+gh skill --help
+
 
 ```
 
