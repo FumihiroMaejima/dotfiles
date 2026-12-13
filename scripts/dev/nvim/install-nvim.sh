@@ -2,9 +2,15 @@
 
 CURRENT_DIR=$(cd $(dirname $0); pwd)
 
+### インストールしたNeovimのディレクトリ
+NVIM_MACOS_ARM64_DIR=nvim-macos-arm64
+NVIM_LINUX_X86_64_DIR=nvim-linux-x86_64
+
+
 function settingProfile() {
   ### .zprofileに設定を反映(設定済みなら不要)
   # echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> $HOME/.zprofile
+  echo "sourcing $HOME/.zprofile"
   source $HOME/.zprofile
 }
 
@@ -14,6 +20,7 @@ function settingProfileWithBash() {
     touch $HOME/.bash_profile
     chmod 755 $HOME/.bash_profile
   fi
+  echo "sourcing $HOME/.bash_profile"
   source $HOME/.bash_profile
 }
 
@@ -27,14 +34,14 @@ fi
 if [[ "$(uname -m)" == "arm64" ]]; then
   # arm64の場合
   echo "Your uname -m is: arm64."
-  curl -LO https://github.com/neovim/neovim/releases/download/nightly/nvim-macos-arm64.tar.gz
-  tar xzf nvim-macos-arm64.tar.gz
+  curl -LO https://github.com/neovim/neovim/releases/download/nightly/$NVIM_MACOS_ARM64_DIR.tar.gz
+  tar xzf $NVIM_MACOS_ARM64_DIR.tar.gz
   # 解凍してからzipファイルはtmpディレクトリに移動
-  mv nvim-macos-arm64.tar.gz /tmp/
+  mv $NVIM_MACOS_ARM64_DIR.tar.gz /tmp/
 
   # /usr/localに移動
-  sudo mv ./nvim-macos-arm64 /usr/local/
-  sudo ln -svf /usr/local/nvim-macos-arm64/bin/nvim /usr/local/bin/
+  sudo mv ./$NVIM_MACOS_ARM64_DIR /usr/local/
+  sudo ln -svf /usr/local/$NVIM_MACOS_ARM64_DIR/bin/nvim /usr/local/bin/
 
   # nvimの実行
   # ./tmp/nvim-macos-arm64/bin/nvim
@@ -42,15 +49,15 @@ if [[ "$(uname -m)" == "arm64" ]]; then
 elif [[ "$(uname -m)" == "x86_64" ]]; then
   # x86_64の場合
   echo "Your uname -m is: x86_64."
-  curl -LO https://github.com/neovim/neovim/releases/download/nightly/nvim-linux-x86_64.tar.gz
-  tar xzf nvim-linux-x86_64.tar.gz
-  mv nvim-linux-x86_64.tar.gz /tmp/
+  curl -LO https://github.com/neovim/neovim/releases/download/nightly/$NVIM_LINUX_X86_64_DIR.tar.gz
+  tar xzf $NVIM_LINUX_X86_64_DIR.tar.gz
+  mv $NVIM_LINUX_X86_64_DIR.tar.gz /tmp/
 
   # /usr/localに移動
-  sudo mv ./nvim-linux-x86_64 /usr/local/
-  sudo ln -svf /usr/local/nvim-linux-x86_64/bin/nvim /usr/local/bin/
+  sudo mv ./$NVIM_LINUX_X86_64_DIR /usr/local/
+  sudo ln -svf /usr/local/$NVIM_LINUX_X86_64_DIR/bin/nvim /usr/local/bin/
 else
-  echo "No Target uname: " . $(uname -m)
+  echo "No Target uname: $(uname -m)"
   exit
 fi
 

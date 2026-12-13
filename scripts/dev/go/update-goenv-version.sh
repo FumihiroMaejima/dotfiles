@@ -1,4 +1,7 @@
-#!/bin/sh
+#!/bin/zsh
+
+### デフォルトshellがzshの場合、zprofileなどでautoloadなどが実行出来ないため、zshで実行するように変更
+### それ以外の場合は/bin/shにすること
 
 # CURRENT_DIR=$(cd $(dirname $0); pwd)
 DELIMITER_LINE='------------------------------------------------------'
