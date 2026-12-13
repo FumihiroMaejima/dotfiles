@@ -1,6 +1,8 @@
 .PHONY: help
 .DEFAULT_GOAL := help
 
+TMP=
+
 ##############################
 # make symbolic link
 ##############################
@@ -33,6 +35,15 @@ update-composer:
 ##############################
 install-node:
 	sh ./scripts/dev/js/install-node-package.sh
+
+install-pnpm:
+	sh ./scripts/dev/js/install-pnpm-and-package.sh $(TMP)
+
+##############################
+# install uv & python
+##############################
+install-uv:
+	sh ./scripts/dev/python/install-uv.sh $(TMP)
 
 ##############################
 # install pyenv & python

@@ -1,7 +1,7 @@
 #!/bin/sh
 
 PROFILE_FILE_NAME='.zprofile'
-AWS_CLI_VERSINO='2.27.13'
+AWS_CLI_VERSION='2.27.13'
 
 IS_REPRACE=$1
 if [ "$IS_REPRACE" != "true" ]; then
@@ -14,7 +14,7 @@ fi
 
 ### 公式のMac用のインストーラーをダウンロード
 # curl "https://awscli.amazonaws.com/AWSCLIV2-2.0.30.pkg" -o "AWSCLIV2.pkg"
-curl "https://awscli.amazonaws.com/AWSCLIV2-$AWS_CLI_VERSINO.pkg" -o "AWSCLIV2.pkg"
+curl "https://awscli.amazonaws.com/AWSCLIV2-$AWS_CLI_VERSION.pkg" -o "AWSCLIV2.pkg"
 sudo installer -pkg ./AWSCLIV2.pkg -target /
 
 ### 不要かつそれなりに容量があるのでインストーラーを削除

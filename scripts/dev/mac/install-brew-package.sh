@@ -15,3 +15,4 @@ function installPhp() {
 brew install openssl
 brew install git-flow
 brew install jq
+brew install gh
